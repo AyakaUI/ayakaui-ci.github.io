@@ -9,6 +9,23 @@ import ReactMarkdown from "react-markdown";
 import { FaFileAlt } from "react-icons/fa";
 import { asset } from "@/lib/utils";
 
+const WORKER_BASE = "https://ayakaui-download-proxy.ayakaui.workers.dev";
+
+function toWorkerUrl(originalUrl: string): string {
+  try {
+    const url = new URL(originalUrl);
+    const parts = url.pathname.split('/');
+    const buildsIdx = parts.findIndex(p => p === 'builds');
+    if (buildsIdx !== -1 && parts.length >= buildsIdx + 4) {
+      const branch = parts[buildsIdx + 1];
+      const device = parts[buildsIdx + 2];
+      const file = parts.slice(buildsIdx + 3).join('/');
+      return `${WORKER_BASE}/d/${branch}/${device}/${file}`;
+    }
+  } catch {}
+  return originalUrl;
+}
+
 export default function Download({
 
  device,
@@ -28,9 +45,9 @@ export default function Download({
 
  instructions:string|null;
 
-additionalImages:any[];
+ additionalImages:any[];
 
-changelog:{date:string;items:string[]}|null;
+ changelog:{date:string;items:string[]}|null;
 
 }){
 
@@ -207,36 +224,25 @@ Changelog
 
 {
 
-build?.url ?
+ build?.url ? (() => {
+  const downloadUrl = toWorkerUrl(build.url);
+  return (
+    <a
+      href={downloadUrl}
+      className={styles.primary}
+    >
+      Download Latest Build
+    </a>
+  );
+ })() : (
 
+ <span
+  className={styles.disabled}
+ >
+  Build unavailable
+ </span>
 
-<a
-
-href={build.url}
-
-className={styles.primary}
-
->
-
-Download Latest Build
-
-</a>
-
-
-:
-
-
-<span
-
-className={styles.disabled}
-
->
-
-Build unavailable
-
-</span>
-
-
+)
 }
 
 
@@ -463,7 +469,7 @@ image.name
 
 <a
 
-href={image.url}
+href={toWorkerUrl(image.url)}
 
 className={styles.packageButton}
 
