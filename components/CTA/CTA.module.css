@@ -23,12 +23,12 @@
  color:white;
 
 
- background-image:
- linear-gradient(
-  rgba(var(--primary-rgb),.55),
-  rgba(var(--primary-rgb),.55)
- ),
- url("/ayaka/cta-bg.webp");
+background-image:
+  linear-gradient(
+   rgba(var(--primary-rgb),.55),
+   rgba(var(--primary-rgb),.55)
+  ),
+  url("/ayaka/cta-bg.webp");
 
 
  background-size:cover;

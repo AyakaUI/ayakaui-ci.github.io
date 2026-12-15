@@ -5,6 +5,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import About from "../About/About";
 import styles from "./Hero.module.css";
+import { asset } from "@/lib/utils";
 
 export default function Hero(){
 
@@ -51,10 +52,10 @@ export default function Hero(){
 
     </div>
 
-    <motion.img
-     src="/ayaka/ayaka.webp"
-     alt="Ayaka"
-     className={styles.ayaka}
+<motion.img
+      src={asset("/ayaka/ayaka.webp")}
+      alt="Ayaka"
+      className={styles.ayaka}
 
      onClick={() => setShowAbout(true)}
 

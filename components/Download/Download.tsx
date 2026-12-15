@@ -7,6 +7,7 @@ import Accordion from "./Accordion";
 import Changelog from "./Changelog";
 import ReactMarkdown from "react-markdown";
 import { FaFileAlt } from "react-icons/fa";
+import { asset } from "@/lib/utils";
 
 export default function Download({
 
@@ -66,7 +67,7 @@ return(
 
 <img
 
-src="/devices/phone.webp"
+src={asset("/devices/phone.webp")}
 
 alt={device.model}
 

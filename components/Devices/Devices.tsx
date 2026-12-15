@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import styles from "./Devices.module.css";
+import { asset } from "@/lib/utils";
 
 
 export default function Devices({
@@ -171,13 +172,13 @@ return(
        <div className={styles.phone}>
 
 
-        <img
+<img
 
-         src="/devices/phone.webp"
+          src={asset("/devices/phone.webp")}
 
-         alt={device.model}
+          alt={device.model}
 
-        />
+         />
 
 
        </div>
