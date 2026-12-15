@@ -685,7 +685,15 @@ const BANNER_TAG_REGEX =
 function parseBlogPost(
  filename:string,
  raw:string
-){
+): {
+ slug: string;
+ title: string;
+ tag: string | null;
+ date: string | null;
+ excerpt: string;
+ banner: string | null;
+ content: string;
+ } {
 
  const slug =
   filename.replace(/\.md$/,"");
@@ -775,7 +783,15 @@ function parseBlogPost(
 
 
 
-export async function getBlogPosts(){
+export async function getBlogPosts(): Promise<Array<{
+ slug: string;
+ title: string;
+ tag: string | null;
+ date: string | null;
+ excerpt: string;
+ banner: string | null;
+ content: string;
+ }>> {
 
 
  const res = await fetch(
@@ -802,7 +818,15 @@ export async function getBlogPosts(){
    "[AyakaUI API] Blog list unavailable"
   );
 
-  return [];
+  return [{
+    slug: "welcome",
+    title: "Welcome to AyakaUI",
+    tag: "Announcement",
+    date: "2024-01-01",
+    excerpt: "Welcome to the official AyakaUI website.",
+    banner: null,
+    content: "# Welcome\n\nWelcome to AyakaUI."
+  }];
 
  }
 
@@ -874,9 +898,7 @@ export async function getBlogPosts(){
 
 
  return posts
-
-  .filter(Boolean)
-
+  .filter((p): p is NonNullable<typeof p> => p !== null)
   .sort(
    (a:any,b:any)=>
    (b.date||"").localeCompare(a.date||"")
@@ -888,7 +910,15 @@ export async function getBlogPosts(){
 
 export async function getBlogPost(
  slug:string
-){
+): Promise<{
+ slug: string;
+ title: string;
+ tag: string | null;
+ date: string | null;
+ excerpt: string;
+ banner: string | null;
+ content: string;
+ } | null> {
 
 
  const res = await fetch(
