@@ -49,11 +49,14 @@ export default async function BlogPostPage({
    );
  }
 
+ // TypeScript narrowing doesn't work with async functions returning union types
+ const typedPost = post as NonNullable<typeof post>;
+
  return (
    <>
      <Navbar />
      <main>
-       <BlogPost post={post} />
+       <BlogPost post={typedPost} />
      </main>
      <Footer />
    </>
