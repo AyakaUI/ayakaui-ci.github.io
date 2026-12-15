@@ -1,0 +1,6 @@
+name = "ayakaui-download-proxy"
+main = "worker.js"
+compatibility_date = "2024-12-15"
+
+[env.production]
+name = "ayakaui-download-proxy"
